@@ -1,0 +1,4 @@
+# Alternative to the GitHub Actions workflow: run on the same host as the review app,
+# so both share data/proposals.db. flock prevents overlapping runs.
+# m  h  dom mon dow  command
+0 6 * * * cd /opt/bellhaven && BH_API_TOKEN=$(cat /etc/bellhaven/token) /usr/bin/flock -n /tmp/bellhaven.lock /usr/bin/python3 pipeline.py run >> logs/sync.log 2>&1
